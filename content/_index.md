@@ -1,6 +1,6 @@
 ---
 draft: false
-date: '2024-12-12T10:58:16+05:00'
+date: "2024-12-12T10:58:16+05:00"
 title: "The Gray Matter Wiki"
 type: "home"
 description: "A dynamic knowledge hub exploring technology, cybersecurity, cloud computing, operating systems, and more. Continuously updated with insights from courses and lifelong learning to inspire curiosity and growth."
@@ -25,19 +25,20 @@ description: "A dynamic knowledge hub exploring technology, cybersecurity, cloud
 Following are my education profiles on different MOOC's platforms.
 
 - **Coursera Profile:** [View Profile](https://www.coursera.org/learner/abuturabofficial)
-- **TryHackMe:** [View Profile](https://tryhackme.com/p/abuturabofficial)
-- **Credly:** [View Profile](https://www.credly.com/users/abuturabofficial)
-- **Khan Academy:** [View Profile](https://www.khanacademy.org/profile/abuturabofficial/)
+- **TryHackMe:** [View Profile](https://tryhackme.com/p/connectatsajid)
+- **Credly:** [View Profile](https://www.credly.com/users/connectatsajid)
+- **Khan Academy:** [View Profile](https://www.khanacademy.org/profile/connectatsajid/)
 
 ---
+
 ### 🌐 **Let's Connect** 🌐
 
 The easiest and the fastest way to approach me is via email. (Use my Public PGP key to encrypt your emails before sending)
 
 - <i class="fas fa-book"></i> [Follow my Blog](https://sajidmahmood.com)
-- <i class="fab fa-github"></i> [GitHub](https://github.com/abuturabofficial)  
-- <i class="fab fa-linkedin"></i> [LinkedIn](https://linkedin.com/in/abuturabofficial)  
-- <i class="fab fa-mastodon"></i> [Mastodon](https://mastodon.social/@abuturab)  
-- <i class="fab fa-x-twitter"></i> [Twitter/X](https://x.com/abuturabofcl)  
+- <i class="fab fa-github"></i> [GitHub](https://github.com/connectatsajid)
+- <i class="fab fa-linkedin"></i> [LinkedIn](https://linkedin.com/in/connectatsajid)
+- <i class="fab fa-mastodon"></i> [Mastodon](https://mastodon.social/@abuturab)
+- <i class="fab fa-x-twitter"></i> [Twitter/X](https://x.com/connectatsajid)
 - <i class="fas fa-envelope"></i> [Email Me](mailto:thesajid@proton.me)
 - <i class="fas fa-key"></i> [Email PGP Public Key](/misc/publickey.thesajid@proton.me.asc)
