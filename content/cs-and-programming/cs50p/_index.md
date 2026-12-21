@@ -16,7 +16,7 @@ This course is offered by [**Harvard University**](https://cs50.harvard.edu/pyth
 It is divided into following weekly modules:
 
 > [!INFO]
-> [Click here](https://github.com/abuturabofficial/pythonprac/tree/main/cs50p) for practice code arranged in according to the lectures' weekly fashion.
+> [GitHub Repo Link](https://github.com/abuturabofficial/pythonprac/tree/main/cs50p) for practice code arranged in according to the lectures' weekly fashion.
 
 1. [Week 0: Functions and Variables](/cs-and-programming/cs50p/week0-functions-and-variables/)
 2. [Week 1: Conditionals](/cs-and-programming/cs50p/week1-conditionals/)
@@ -28,3 +28,5 @@ It is divided into following weekly modules:
 8. [Week 7: Regular Expressions](/cs-and-programming/cs50p/week7-regex/)
 9. [Week 8: Object-oriented Programming](/cs-and-programming/cs50p/week8-oop/)
 10. [Week 9: Et Cetera](/cs-and-programming/cs50p/week9-et-cetera/)
+11. [Final Project: PSX-TRACKER](/cs-and-programming/cs50p/week10-final-project-psx-tracker/)
+
