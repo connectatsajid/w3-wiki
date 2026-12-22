@@ -1,9 +1,9 @@
 ---
 draft: false
-date: '2025-02-14T10:49:48+05:00'
-title: 'Section 3: Functions'
-linkTitle: 'Functions'
-menuPre: ''
+date: "2025-02-14T10:49:48+05:00"
+title: "Section 3: Functions"
+linkTitle: "Functions"
+menuPre: ""
 LastModifierDisplayName: AbuTurab
 LastModifierEmail: thesajid@proton.me
 collapsibleMenu: true
@@ -16,14 +16,14 @@ Python provides several built-in functions like `print()`, `input()` and `len()`
 > A function is like a mini-program within a program.
 
 ```python {title="helloFunc.py"}
-➊ def hello():  
-    ➋ print('Howdy!')  
-       print('Howdy!!!')  
-       print('Hello there.')  
+➊ def hello():
+    ➋ print('Howdy!')
+       print('Howdy!!!')
+       print('Hello there.')
 
 
-➌ hello()  
-   hello()  
+➌ hello()
+   hello()
    hello()
 ```
 
@@ -34,30 +34,30 @@ The `hello()` lines after the function ➌ are function calls. In code, a functi
 A major purpose of functions is to group code that gets executed multiple times. Without a function defined, you would have to copy and paste this code each time, and the program would look like this:
 
 ```python
-print('Howdy!')  
-print('Howdy!!!')  
-print('Hello there.')  
-print('Howdy!')  
-print('Howdy!!!')  
-print('Hello there.')  
-print('Howdy!')  
-print('Howdy!!!')  
+print('Howdy!')
+print('Howdy!!!')
+print('Hello there.')
+print('Howdy!')
+print('Howdy!!!')
+print('Hello there.')
+print('Howdy!')
+print('Howdy!!!')
 print('Hello there.')
 ```
 
 - Always avoid duplicating the code, as updating would be a hassle.
-- With programming experience, you will find yourself deduplicating code, which means getting rid of duplicated or copy-and-pasted code. 
+- With programming experience, you will find yourself deduplicating code, which means getting rid of duplicated or copy-and-pasted code.
 - Deduplication makes your programs shorter, easier to read, and easier to update.
 
-## `def` Statements with parameters
+## `def` Statements with Parameters
 
 - Values passed to `print()` or `len()` function, are called **arguments**. They are typed between parentheses.
 
 ```python {title="helloFunc2.py"}
-➊ def hello(name):  
-    ➋ print('Hello, ' + name)  
-  
-➌ hello('Alice')  
+➊ def hello(name):
+    ➋ print('Hello, ' + name)
+
+➌ hello('Alice')
    hello('Bob')
 ```
 
@@ -70,14 +70,14 @@ The definition of the `hello()` function in this program has a parameter called 
 The terms _define_, _call_, _pass_, _argument_, and _parameter_ can be confusing. Let’s look at a code example to review these terms:
 
 ```python
-➊ def sayHello(name):  
-       print('Hello, ' + name)  
+➊ def sayHello(name):
+       print('Hello, ' + name)
 ➋ sayHello('Al')
 ```
 
-To _define_ a function is to create it, just like an assignment statement like `spam = 42` creates the spam variable. The def statement defines the `sayHello()` function ➊. 
+To _define_ a function is to create it, just like an assignment statement like `spam = 42` creates the spam variable. The def statement defines the `sayHello()` function ➊.
 
-The `sayHello('Al')` line ➋ _calls_ the now-created function, sending the execution to the top of the function’s code. This function call is also known as **_passing_** the string value `'Al'` to the function. 
+The `sayHello('Al')` line ➋ _calls_ the now-created function, sending the execution to the top of the function’s code. This function call is also known as **_passing_** the string value `'Al'` to the function.
 
 A value being passed to a function in a function call is an **_argument_**. The argument `'Al'` is assigned to a local variable named `name`. Variables that have arguments assigned to them are **_parameters_**.
 
@@ -92,6 +92,7 @@ Calling a `len()` function with an argument such as `'hello`, will evaluate to t
 While writing a function, return value should be used with `return` statement.
 
 A `return` statement has:
+
 - The `return` keyword
 - The value or expression that the function should return.
 
@@ -103,15 +104,15 @@ In Python, there is a value called `None`, which represents the absence of a val
 
 - Other programming languages might call this value `null`, `nil`, or `undefined`.
 - Just like the Boolean `True` and `False` values, `None` must be typed with a capital _N_.
-- This value-without-a-value can be helpful when you need to store something that won't be confused for a real value in a variable. 
+- This value-without-a-value can be helpful when you need to store something that won't be confused for a real value in a variable.
 - One place where `None` is used is as the return value of `print()`.
 
 The `print()` function displays text on the screen, but it doesn’t need to `return` anything in the same way `len()` or `input()` does. But since all function calls need to evaluate to a return value, `print()` returns `None`. To see this in action, enter the following into the interactive shell:
 
 ```python
->>> spam = print('Hello!')  
-Hello!  
->>> None == spam  
+>>> spam = print('Hello!')
+Hello!
+>>> None == spam
 True
 ```
 
@@ -143,39 +144,38 @@ Imagine that you have a meandering conversation with someone. You talk about you
 Similar to our meandering conversation, calling a function doesn’t send the execution on a one-way trip to the top of a function. Python will remember which line of code called the function so that the execution can return there when it encounters a `return` statement. If that original function called other functions, the execution would return to _those_ function calls first, before returning from the original function call.
 
 ```python {title="abcdStack.py"}
-def a():  
-    print('a() starts')  
-    b()  
-    d()  
-    print('a() returns')  
+def a():
+    print('a() starts')
+    b()
+    d()
+    print('a() returns')
 
-def b():  
-    print('b() starts')  
-    c()  
-    print('b() returns')  
+def b():
+    print('b() starts')
+    c()
+    print('b() returns')
 
-def c():  
-    print('c() starts')  
-    print('c() returns')  
+def c():
+    print('c() starts')
+    print('c() returns')
 
-def d():  
-    print('d() starts')  
-    print('d() returns')  
+def d():
+    print('d() starts')
+    print('d() returns')
 
 a()
 ```
 
-
 Output of this program looks like this:
 
 ```python
-a() starts  
-b() starts  
-c() starts  
-c() returns  
-b() returns  
-d() starts  
-d() returns  
+a() starts
+b() starts
+c() starts
+c() returns
+b() returns
+d() starts
+d() returns
 a() returns
 ```
 
@@ -203,15 +203,18 @@ Variables that are assigned outside all functions are said to exist in the **glo
 - A local scope is created whenever a function is called. Any variables assigned in the function exist within the function’s local scope. When the function returns, the local scope is destroyed, and these variables are forgotten.
 
 Scope matter because:
+
 - Code in the global scope, outside all functions, cannot use any local variables.
 - However, code in a local scope can access global variables.
+
 ```python
-def spam():  
-    print(eggs)  
-eggs = 42  
-spam()  
+def spam():
+    print(eggs)
+eggs = 42
+spam()
 print(eggs)
 ```
+
 - Code in a function's local scope cannot use variables in any other local scope.
 - We can use the same name for different variables, if they are in different scopes.
 - It's easy to track down a bug caused by a local variable. When there are thousands of lines of code, global variables are hard to work with.
@@ -225,12 +228,12 @@ To modify a global variable from within a function, we can use a `global` statem
 If you have a line such as global eggs at the top of a function, it tells Python, “In this function, eggs refers to the global variable, so don’t create a local variable with this name.”
 
 ```python
-def spam():  
-  ➊ global eggs  
-  ➋ eggs = 'spam'  
-  
-eggs = 'global'  
-spam()  
+def spam():
+  ➊ global eggs
+  ➋ eggs = 'spam'
+
+eggs = 'global'
+spam()
 print(eggs)
 ```
 
@@ -253,3 +256,4 @@ There are four rules to tell whether a variable is in a local scope or global sc
 > Often, all you need to know about a function are its inputs (the parameters) and output value; you don’t always have to burden yourself with how the function’s code actually works. When you think about functions in this high-level way, it’s common to say that you’re treating a function as a “black box.”
 >
 > This idea is fundamental to modern programming. Later chapters in this book will show you several modules with functions that were written by other people. While you can take a peek at the source code if you’re curious, you don’t need to know how these functions work in order to use them. And because writing functions without global variables is encouraged, you usually don’t have to worry about the function’s code interacting with the rest of your program.
+
