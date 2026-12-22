@@ -1,9 +1,9 @@
 ---
 draft: false
-date: '2025-02-11T10:47:23+05:00'
-title: 'Section 2: Flow Control'
-linkTitle: 'Flow Control'
-menuPre: ''
+date: "2025-02-11T10:47:23+05:00"
+title: "Section 2: Flow Control"
+linkTitle: "Flow Control"
+menuPre: ""
 LastModifierDisplayName: AbuTurab
 LastModifierEmail: thesajid@proton.me
 collapsibleMenu: true
@@ -27,26 +27,27 @@ In a flowchart, there is usually more than one way to go from the start to the e
 
 ### Boolean Values
 
-Boolean Data Type has only to values **True** and **False**.
+Boolean DataType has only to values **True** and **False**.
 
 How to represent **YES and NO** values:
+
 - Boolean Values
 - Comparison Operators
 - Boolean Operators
 - When entered as Python code, the Boolean always starts with a capital **T** or **F**, with the rest of the word in lowercase.
 
-(Boolean is capitalized because the data type is named after mathematician **George Boole**)
+(Boolean is capitalized because the datatype is named after mathematician **George Boole**)
 
 ```python
-➊ >>> spam = True  
-   >>> spam  
-   True  
-➋ >>> true  
-   Traceback (most recent call last):  
-     File "<pyshell#2>", line 1, in <module>  
-       true  
-   NameError: name 'true' is not defined  
-➌ >>> True = 2 + 2  
+➊ >>> spam = True
+   >>> spam
+   True
+➋ >>> true
+   Traceback (most recent call last):
+     File "<pyshell#2>", line 1, in <module>
+       true
+   NameError: name 'true' is not defined
+➌ >>> True = 2 + 2
    SyntaxError: can't assign to keyword
 ```
 
@@ -66,22 +67,22 @@ They also called **relational operators**, compare two values and evaluate down 
 | >=           | Greater than or equal to |
 
 - These operators evaluate to **True** or **False** depending on the values you give them.
-- The `==` and `!=` operators can actually work with values of any data type.
+- The `==` and `!=` operators can actually work with values of any datatype.
 
 ```python
->>> 'hello' == 'hello'  
-   True  
-   >>> 'hello' == 'Hello'  
-   False  
-   >>> 'dog' != 'cat'  
-   True  
-   >>> True == True  
-   True  
-   >>> True != False  
-   True  
-   >>> 42 == 42.0  
-   True  
-➊ >>> 42 == '42'  
+>>> 'hello' == 'hello'
+   True
+   >>> 'hello' == 'Hello'
+   False
+   >>> 'dog' != 'cat'
+   True
+   >>> True == True
+   True
+   >>> True != False
+   True
+   >>> 42 == 42.0
+   True
+➊ >>> 42 == '42'
    False
 ```
 
@@ -99,41 +100,41 @@ The `and` and `or` operators always take two Boolean values (or expressions), so
 
 **`and` Operator**: It evaluates to **True** only if both Boolean values are True.
 
-| **Expression**  | **Evaluates to...** | 
-| --------------- | ------------------- |
-| True and True   | True                |
-| True and False  | False               |
-| False and True  | False               |
-| False and False | False               |
+| **Expression**  | **Evaluates to…** |
+| --------------- | ----------------- |
+| True and True   | True              |
+| True and False  | False             |
+| False and True  | False             |
+| False and False | False             |
 
 **`or` Operator**: It evaluates to **True** if one of the Boolean values is True.
 
-| **Expression** | **Evaluates to...** | 
-| -------------- | ------------------- |
-| True or True   | True                |
-| True or False  | True                |
-| False or True  | True                |
-| False or False | False               |
+| **Expression** | **Evaluates to…** |
+| -------------- | ----------------- |
+| True or True   | True              |
+| True or False  | True              |
+| False or True  | True              |
+| False or False | False             |
 
 ### The `not` Operator
 
 It has only one Boolean value (or expression)
 
-| **Expression** | **Evaluates to...** | 
-| -------------- | ------------------- |
-| not True       | False               |
-| not False      | True                |
+| **Expression** | **Evaluates to…** |
+| -------------- | ----------------- |
+| not True       | False             |
+| not False      | True              |
 
 ### Mixing Boolean and Comparison Operators
 
 Since the comparison operators evaluate to Boolean values, you can use them in expressions with the Boolean operators.
 
 ```python
->>> (4 < 5) and (5 < 6)  
-True  
->>> (4 < 5) and (9 < 6)  
-False  
->>> (1 == 2) or (2 == 2)  
+>>> (4 < 5) and (5 < 6)
+True
+>>> (4 < 5) and (9 < 6)
+False
+>>> (1 == 2) or (2 == 2)
 True
 ```
 
@@ -142,12 +143,11 @@ True
 You can also use multiple Boolean operators in an expression, along with the comparison operators:
 
 ```python
->>> 2 + 2 == 4 and not 2 + 2 == 5 and 2 * 2 == 2 + 2  
+>>> 2 + 2 == 4 and not 2 + 2 == 5 and 2 * 2 == 2 + 2
 True
 ```
 
 The Boolean operators have an order of operations just like the math operators do. After any math and comparison operators evaluate, Python evaluates the `not` operators first, then the `and` operators, and then the `or` operators.
-
 
 ### Elements of Flow Control
 
@@ -157,25 +157,26 @@ Flow control statements often start with a part called the condition and are alw
 
 The Boolean expressions you've seen so far could all be considered conditions, which are the same thing as expressions; condition is just a more specific name in the context of flow control statements.
 
-Conditions always evaluate down to a **Boolean value**, **True** or **False**. A **flow control statement** decides what to do based on whether its condition is **True** or **False**, and almost every flow control statement uses a condition.
+Conditions always evaluate down to a **Boolean value**, **True**, or **False**. A **flow control statement** decides what to do based on whether its condition is **True** or **False**, and almost every flow control statement uses a condition.
 
 #### Blocks of Code
 
 Lines of Python code can be grouped together in blocks.
 
 There are 3 rules for block:
+
 1. Blocks begin when the indentation increases.
 2. Blocks can contain other blocks.
-3. Blocks end when the indentation decreases to zero or to a containing block's indentation.
+3. Blocks end when the indentation decreases to zero or to containing block's indentation.
 
 ```python
-  name = 'Mary'  
-  password = 'swordfish'  
-  if name == 'Mary':  
-    ➊ print('Hello, Mary')  
-       if password == 'swordfish':  
-        ➋ print('Access granted.')  
-       else:  
+  name = 'Mary'
+  password = 'swordfish'
+  if name == 'Mary':
+    ➊ print('Hello, Mary')
+       if password == 'swordfish':
+        ➋ print('Access granted.')
+       else:
         ➌ print('Wrong password.')
 ```
 
@@ -188,6 +189,7 @@ The statements represent the diamonds in the flowchart. They are the actual deci
 ### `if` Statements
 
 If this condition is true, execute the code in the clause. `if` statement, consists of the following:
+
 - The `if` keyword
 - A condition (that is, an expression that evaluates to **True** or **False**)
 - A colon
@@ -195,12 +197,12 @@ If this condition is true, execute the code in the clause. `if` statement, consi
 
 ![](/notes/automate-the-boring-stuff-with-python/flow-control-2.webp)
 
-
 ### `else` Statements
 
 > An `if` clause can optionally be followed by an else statement. The else clause is executed only when the **if statement’s condition is False**.
 
 An `else` statement doesn't have a condition. In code, an else statement always consists of the following:
+
 - The `else` keyword
 - A colon
 - Starting on the next line, an indented block of code (called the `else` clause)
@@ -214,15 +216,16 @@ While only one of the if or else clauses will execute, you may have a case where
 > The **elif statement** is an “else if” statement that always follows an if or another elif statement. It provides another condition that is checked only if all the previous conditions were False.
 
 In code, an elif statement always consists of the following:
+
 - The `elif` keyword
 - A condition (that is, an expression that evaluates to `True` or `False`)
 - A colon
 - Starting on the next line, an indented block of code (called the `elif` clause)
 
 ```python
-if name == 'Alice':  
-    print('Hi, Alice.')  
-elif age < 12:  
+if name == 'Alice':
+    print('Hi, Alice.')
+elif age < 12:
     print('You are not Alice, kiddo.')
 ```
 
@@ -247,45 +250,45 @@ elif age > 100:
 
 - The program `vampire.py` has 3 elif statements. If any of the three, is found `True` program execution will stop.
 - The order of `elif` statements is also important.
-- Optionally, you can have an `else` statement after the last `elif` statement. In that case, it _is_ guaranteed that at least one (and only one) of the clauses will be executed. If the conditions in every `if` and `elif` statement are `False`, then the `else` clause is executed. 
+- Optionally, you can have an `else` statement after the last `elif` statement. In that case, it _is_ guaranteed that at least one (and only one) of the clauses will be executed. If the conditions in every `if` and `elif` statement are `False`, then the `else` clause is executed.
 
-For example, let’s re-create the Alice program to use if, elif, and else clauses.
+For example, let’s recreate the Alice program to use if, elif, and else clauses.
 
 ```python{title="littlekid.py"}
-age = 3000  
-if name == 'Alice':  
-    print('Hi, Alice.')  
-elif age < 12:  
-    print('You are not Alice, kiddo.')  
-else:  
+age = 3000
+if name == 'Alice':
+    print('Hi, Alice.')
+elif age < 12:
+    print('You are not Alice, kiddo.')
+else:
     print('You are neither Alice nor a little kid.')
 ```
 
 ![](/notes/automate-the-boring-stuff-with-python/flow-control-6.webp)
 
-When you use `if`, `elif`, and `else` statements together, remember these rules about how to order them to avoid bugs like the one in Figure 2.7. First, there is always exactly one `if` statement. Any `elif` statements you need should follow the `if` statement. Second, if you want to be sure that at least one clause is executed, close the structure with an else statement.
+When you use `if`, `elif`, and `else` statements together, remember these rules about how to order them to avoid bugs like the one in Figure 2.7. First, there is always exactly one `if` statement. Any `elif` statements you need to should follow the `if` statement. Second, if you want to be sure that at least one clause is executed, close the structure with an else statement.
 
 ```python {title="vampire2.py"}
-name = 'Carol'  
-age = 3000  
-if name == 'Alice':  
-   print('Hi, Alice.')  
-elif age < 12:  
-   print('You are not Alice, kiddo.')  
-elif age > 100:  
-   print('You are not Alice, grannie.')  
-elif age > 2000:  
+name = 'Carol'
+age = 3000
+if name == 'Alice':
+   print('Hi, Alice.')
+elif age < 12:
+   print('You are not Alice, kiddo.')
+elif age > 100:
+   print('You are not Alice, grannie.')
+elif age > 2000:
    print('Unlike you, Alice is not an undead, immortal vampire.')
 ```
 
-{{< figure 
-    src="/notes/automate-the-boring-stuff-with-python/flow-control-7.png" 
-    caption="**Figure 2-7**: The flowchart for the *vampire2.py* program. The X path will logically never happen, because if age were greater than 2000, it would have already been greater than 100."
->}}
+{{< figure
+src="/notes/automate-the-boring-stuff-with-python/flow-control-7.png"
+caption="**Figure 2-7**: The flowchart for the _vampire2.py_ program. The X path will logically never happen, because if age were greater than 2000, it would have already been greater than 100.">}}
 
 ## While Loops
 
 The `while` statement always consists of the following:
+
 - The `while` keyword
 - A condition (that is, an expression that evaluates to `True` or `False`)
 - A colon
@@ -296,9 +299,9 @@ You can see that a `while` statement looks similar to an `if` statement. The dif
 The code with `if` statement:
 
 ```python
-spam = 0  
-if spam < 5:  
-    print('Hello, world.')  
+spam = 0
+if spam < 5:
+    print('Hello, world.')
     spam = spam + 1
 ```
 
@@ -315,7 +318,7 @@ while spam < 5:
 
 ![](/notes/automate-the-boring-stuff-with-python/flow-control-9.webp)
 
-### An Annoying while Loop
+### An Annoying While Loop
 
 Here is the code, which will keep asking your name until you literally type `your name` in the prompt:
 
@@ -334,11 +337,11 @@ print("Thank you!")
 If the execution reaches a `break` statement, it immediately exits the `while` loop's clause.
 
 ```python {title=yourName2.py}
-➊ while True:  
-       print('Please type your name.')  
-    ➋ name = input()  
-    ➌ if name == 'your name':  
-        ➍ break  
+➊ while True:
+       print('Please type your name.')
+    ➋ name = input()
+    ➌ if name == 'your name':
+        ➍ break
 ➎ print('Thank you!')
 ```
 
@@ -351,18 +354,18 @@ Just like before, this program asks the user to enter your name ➋. Now, howeve
 ### `continue` Statements
 
 - `continue` Statements are used inside loops
-- When the program execution reaches a `continue` statement, the program execution immediately jumps back to the start of the loop and re-evaluates the loop's condition (This is also what happens when the execution reaches the end of the loop).
+- When the program execution reaches a `continue` statement, the program execution immediately jumps back to the start of the loop and reevaluates the loop's condition (This is also what happens when the execution reaches the end of the loop).
 
 ```python {title="swordfish.py"}
-  while True:  
-      print('Who are you?')  
-      name = input()  
-    ➊ if name != 'Joe':  
-        ➋ continue  
-       print('Hello, Joe. What is the password? (It is a fish.)')  
-    ➌ password = input()  
-       if password == 'swordfish':  
-        ➍ break  
+  while True:
+      print('Who are you?')
+      name = input()
+    ➊ if name != 'Joe':
+        ➋ continue
+       print('Hello, Joe. What is the password? (It is a fish.)')
+    ➌ password = input()
+       if password == 'swordfish':
+        ➍ break
 ➎ print('Access granted.')
 ```
 
@@ -370,29 +373,32 @@ If the user enters any name besides Joe ➊, the `continue` statement ➋ causes
 
 ![](/notes/automate-the-boring-stuff-with-python/flow-control-12.webp)
 
-> [!INFO]- **Truthy** and **Fasely** Values
+> [!INFO]- **Truthy** and **Falsey** Values
 > Conditions will consider some values in other data types equivalent to True and False. When used in conditions, 0, 0.0, and '' (the empty string) are considered False, while all other values are considered True. For example, look at the following program:
+>
 > ```python
 > name = ''
 > # `not` is a Boolean operator which flips the `True` or `False` values
-> ➊ while not name:  
->     print('Enter your name:')  
->     name = input()  
-> print('How many guests will you have?')  
-> numOfGuests = int(input())  
-> ➋ if numOfGuests:  
->     ➌ print('Be sure to have enough room for all your guests.')  
+> ➊ while not name:
+>     print('Enter your name:')
+>     name = input()
+> print('How many guests will you have?')
+> numOfGuests = int(input())
+> ➋ if numOfGuests:
+>     ➌ print('Be sure to have enough room for all your guests.')
 > print('Done')
 > ```
-> If the user enters a blank string for name, then the while statement’s condition will be `True` ➊, and the program continues to ask for a name. If the value for numOfGuests is not 0 ➋, then the condition is considered to be True, and the program will print a reminder for the user ➌.
 >
-> You could have entered not name != '' instead of not name, and numOfGuests != 0 instead of numOfGuests, but using the truthy and falsey values can make your code easier to read.
+> If the user enters a blank string for name, then the while statement’s condition will be `True` ➊, and the program continues to ask for a name. If the value for `numOfGuests` is not 0 ➋, then the condition is considered to be True, and the program will print a reminder for the user ➌.
+>
+> You could have entered not `name != ''` instead of not name, and `numOfGuests != 0` instead of `numOfGuests`, but using the truthy and falsey values can make your code easier to read.
 
 ## For Loops
 
 The `while` loop keeps looping while its condition is `True` (which is the reason for its name), but what if you want to execute a block of code only a certain number of times? You can do this with a `for` loop statement and the `range()` function.
 
 In code, a `for` statement looks something like `for i in range(5)`: and includes the following:
+
 - The `for` keyword
 - A variable name
 - The `in` keyword
@@ -435,55 +441,56 @@ print("The sum of 100 using while loop is: ", sum)
 
 - The use of `for` is more efficient though `while` can also get the job done.
 
-### _The Starting, Stopping, and Stepping Arguments to range()_
+### _The Starting, Stopping, and Stepping Arguments to Range()_
 
 Some functions can be called with multiple arguments separated by a comma, and `range()` is one of them. This lets you change the integer passed to `range()` to follow any sequence of integers, including starting at a number other than zero.
 
 ```python
-for i in range(12, 16):  
+for i in range(12, 16):
     print(i)
 ```
 
 The first argument will be where the `for` loop’s variable starts, and the second argument will be up to, but not including, the number to stop at.
 
 ```terminal
-12  
-13  
-14  
+12
+13
+14
 15
 ```
 
 The `range()` function can also be called with three arguments. The first two arguments will be the start and stop values, and the third will be the _step argument_. The step is the amount that the variable is increased by after each iteration.
 
 ```python
-for i in range(0, 10, 2):  
+for i in range(0, 10, 2):
     print(i)
 ```
 
 So calling `range(0, 10, 2)` will count from zero to eight by intervals of two.
 
 ```terminal
-0  
-2  
-4  
-6  
+0
+2
+4
+6
 8
 ```
+
 The `range()` function is flexible in the sequence of numbers it produces for `for` loops. You can even use a negative number for the step argument to make the for loop count down instead of up.
 
 ```python
-for i in range(5, -1, -1):  
+for i in range(5, -1, -1):
     print(i)
 ```
 
 This `for` loop would have the following output:
 
 ```terminal
-5  
-4  
-3  
-2  
-1  
+5
+4
+3
+2
+1
 0
 ```
 
@@ -491,25 +498,26 @@ Running a `for` loop to print i with `range(5, -1, -1)` should print from five d
 
 ## Importing Modules
 
-All Python programs can call a basic set of functions called _built-in functions_, including the `print()`, `input()`, and `len()` functions you’ve seen before. 
+All Python programs can call a basic set of functions called _built-in functions_, including the `print()`, `input()`, and `len()` functions you’ve seen before.
 
 Python also comes with a set of modules called the _standard library_.
 
 > Each module is a Python program that contains a related group of functions that can be embedded in your programs. For example, the `math` module has mathematics-related functions, the `random` module has random number-related functions, and so on.
 
 Before you can use the functions in a module, you must import the module with an `import` statement. In code, an `import` statement consists of the following:
+
 - The `import` keyword
 - The name of the module
 - Optionally, more module names, as long as they are separated by commas.
 
 ```python {title="printRandom.py"}
-import random  
-for i in range(5):  
+import random
+for i in range(5):
     print(random.randint(1, 10))
 ```
 
 > [!WARNING]- DON'T OVERWRITE MODULE NAMES
-> When you save your Python scripts, take care not to give them a name that is used by one of Python’s modules, such as _random.py_, _sys.py_, _os.py_, or _math.py_. If you accidentally name one of your programs, say, `random.py`, and use an `import random` statement in another program, your program would import your` random.py` file instead of Python’s `random` module. This can lead to errors such as `AttributeError`: module `random` has no attribute 'randint', since your _random.py_ doesn’t have the functions that the real random module has. Don’t use the names of any built-in Python functions either, such as `print()` or `input()`.
+> When you save your Python scripts, take care not to give them a name that is used by one of Python’s modules, such as _random.py_, _sys.py_, _os.py_, or _math.py_. If you accidentally name one of your programs, say, `random.py`, and use an `import random` statement in another program, your program would import your`random.py` file instead of Python’s `random` module. This can lead to errors such as `AttributeError`: module `random` has no attribute 'randint', since your _random.py_ doesn’t have the functions that the real random module has. Don’t use the names of any built-in Python functions either, such as `print()` or `input()`.
 >
 > Problems like these are uncommon, but can be tricky to solve. As you gain more programming experience, you’ll become more aware of the standard names used by Python’s modules and functions, and will run into these issues less frequently.
 
@@ -517,11 +525,11 @@ Since `randint()` is in the `random` module, you must first type **random.** in 
 
 ### `from import` Statements
 
-An alternative form of the `import` statement is composed of the `from` keyword, followed by the module name, the `import` keyword, and a star; for example,` from random import *`.
+An alternative form of the `import` statement is composed of the `from` keyword, followed by the module name, the `import` keyword, and a star; for example,`from random import *`.
 
 With this form of `import` statement, calls to functions in `random` will not need the `random.` prefix. **However, using the full name makes for more readable code, so it is better to use the `import random` form of the statement.**
 
-## Ending a Program Early with the `sys.exit()` function
+## Ending a Program Early with the `sys.exit()` Function
 
 Programs always terminate if the program execution reaches the bottom of the instructions. However, you can cause the program to terminate, or exit, before the last instruction by calling the `sys.exit()` function.
 
@@ -542,19 +550,20 @@ Run this program in IDLE. This program has an infinite loop with no `break` stat
 ## **A Short Program: Guess the Number**
 
 We have a pseudocode like this:
+
 ```txt
-I am thinking of a number between 1 and 20.  
-Take a guess.  
-10  
-Your guess is too low.  
-Take a guess.  
-15  
-Your guess is too low.  
-Take a guess.  
-17  
-Your guess is too high.  
-Take a guess.  
-16  
+I am thinking of a number between 1 and 20.
+Take a guess.
+10
+Your guess is too low.
+Take a guess.
+15
+Your guess is too low.
+Take a guess.
+17
+Your guess is too high.
+Take a guess.
+16
 Good job! You guessed my number in 4 guesses!
 ```
 
@@ -581,28 +590,28 @@ print("Good job! You guessed my number in " +
 ```
 
 > [!INFO]- This how **Al** implemented it...
-> 
+>
 > ```python {title="guessTheNumber.py"}
-> # This is a guess the number game.  
-> import random  
-> secretNumber = random.randint(1, 20)  
-> print('I am thinking of a number between 1 and 20.')  
->   
-> # Ask the player to guess 6 times.  
-> for guessesTaken in range(1, 7):  
->     print('Take a guess.')  
->     guess = int(input())  
->     if guess < secretNumber:  
->         print('Your guess is too low.')  
->     elif guess > secretNumber:  
->         print('Your guess is too high.')  
->     else:  
->         break    # This condition is the correct guess!  
->   
-> if guess == secretNumber:  
->     print('Good job! You guessed my number in ' + str(guessesTaken) + '  
-> guesses!')  
-> else:  
+> # This is a guess the number game.
+> import random
+> secretNumber = random.randint(1, 20)
+> print('I am thinking of a number between 1 and 20.')
+>
+> # Ask the player to guess 6 times.
+> for guessesTaken in range(1, 7):
+>     print('Take a guess.')
+>     guess = int(input())
+>     if guess < secretNumber:
+>         print('Your guess is too low.')
+>     elif guess > secretNumber:
+>         print('Your guess is too high.')
+>     else:
+>         break    # This condition is the correct guess!
+>
+> if guess == secretNumber:
+>     print('Good job! You guessed my number in ' + str(guessesTaken) + '
+> guesses!')
+> else:
 >     print('Nope. The number I was thinking of was ' + str(secretNumber))
 > ```
 
@@ -624,32 +633,34 @@ print("Good job! You guessed my number in " +
 >         print("Your Guess is too high")
 >     else:
 >         break
-> 
+>
 > print("Good job! You guessed my number in " +
 >       str(numberOfGuesses) + " guesses!")
-> 
+>
 > ```
+>
 > I'm still going with the unlimited number of guesses method, but improved the logic.
 
 ## **A Short Program: Rock, Paper, Scissors**
 
 We have the Pseudocode for the program:
+
 ```txt
-ROCK, PAPER, SCISSORS  
-0 Wins, 0 Losses, 0 Ties  
-Enter your move: (r)ock (p)aper (s)cissors or (q)uit  
-p  
-PAPER versus...  
-PAPER  
-It is a tie!  
-0 Wins, 1 Losses, 1 Ties  
-Enter your move: (r)ock (p)aper (s)cissors or (q)uit  
-s  
-SCISSORS versus...  
-PAPER  
-You win!  
-1 Wins, 1 Losses, 1 Ties  
-Enter your move: (r)ock (p)aper (s)cissors or (q)uit  
+ROCK, PAPER, SCISSORS
+0 Wins, 0 Losses, 0 Ties
+Enter your move: (r)ock (p)aper (s)cissors or (q)uit
+p
+PAPER versus...
+PAPER
+It is a tie!
+0 Wins, 1 Losses, 1 Ties
+Enter your move: (r)ock (p)aper (s)cissors or (q)uit
+s
+SCISSORS versus...
+PAPER
+You win!
+1 Wins, 1 Losses, 1 Ties
+Enter your move: (r)ock (p)aper (s)cissors or (q)uit
 q
 ```
 
@@ -728,68 +739,69 @@ while True:
 > Go to my [GitHub](https://github.com/abuturabofficial/python-automation-pg/tree/main/section-2_flow_control) to see other versions of the game, and how I went step by step, implementing the logic and cleaning the code. It still isn't efficient or clean looking code, as we haven't gotten to some advanced lessons, which can help us clean it up further.
 
 > [!INFO]- This how **Al** implemented it...
+>
 > ```python {title="rpsGame.py"}
-> import random, sys  
->   
-> print('ROCK, PAPER, SCISSORS')  
->   
-> # These variables keep track of the number of wins, losses, and ties.  
-> wins = 0  
-> losses = 0  
-> ties = 0  
->   
-> while True: # The main game loop.  
->     print('%s Wins, %s Losses, %s Ties' % (wins, losses, ties))  
->     while True: # The player input loop.  
->         print('Enter your move: (r)ock (p)aper (s)cissors or (q)uit')  
->         playerMove = input()  
->         if playerMove == 'q':  
->             sys.exit() # Quit the program.  
->         if playerMove == 'r' or playerMove == 'p' or playerMove == 's':  
->             break # Break out of the player input loop.  
->         print('Type one of r, p, s, or q.')  
->   
->     # Display what the player chose:  
->     if playerMove == 'r':  
->         print('ROCK versus...')  
->     elif playerMove == 'p':  
->         print('PAPER versus...')  
->     elif playerMove == 's':  
->         print('SCISSORS versus...')  
->   
->     # Display what the computer chose:  
->     randomNumber = random.randint(1, 3)  
->     if randomNumber == 1:  
->         computerMove = 'r'  
->         print('ROCK')  
->     elif randomNumber == 2:  
->         computerMove = 'p'  
->         print('PAPER')  
->     elif randomNumber == 3:  
->         computerMove = 's'  
->         print('SCISSORS')  
->   
->     # Display and record the win/loss/tie:  
->     if playerMove == computerMove:  
->         print('It is a tie!')  
->         ties = ties + 1  
->     elif playerMove == 'r' and computerMove == 's':  
->         print('You win!')  
->         wins = wins + 1  
->     elif playerMove == 'p' and computerMove == 'r':  
->         print('You win!')  
->         wins = wins + 1  
->     elif playerMove == 's' and computerMove == 'p':  
->         print('You win!')  
->         wins = wins + 1  
->     elif playerMove == 'r' and computerMove == 'p':  
->         print('You lose!')  
->         losses = losses + 1  
->     elif playerMove == 'p' and computerMove == 's':  
->         print('You lose!')  
->         losses = losses + 1  
->     elif playerMove == 's' and computerMove == 'r':  
->         print('You lose!')  
+> import random, sys
+>
+> print('ROCK, PAPER, SCISSORS')
+>
+> # These variables keep track of the number of wins, losses, and ties.
+> wins = 0
+> losses = 0
+> ties = 0
+>
+> while True: # The main game loop.
+>     print('%s Wins, %s Losses, %s Ties' % (wins, losses, ties))
+>     while True: # The player input loop.
+>         print('Enter your move: (r)ock (p)aper (s)cissors or (q)uit')
+>         playerMove = input()
+>         if playerMove == 'q':
+>             sys.exit() # Quit the program.
+>         if playerMove == 'r' or playerMove == 'p' or playerMove == 's':
+>             break # Break out of the player input loop.
+>         print('Type one of r, p, s, or q.')
+>
+>     # Display what the player chose:
+>     if playerMove == 'r':
+>         print('ROCK versus...')
+>     elif playerMove == 'p':
+>         print('PAPER versus...')
+>     elif playerMove == 's':
+>         print('SCISSORS versus...')
+>
+>     # Display what the computer chose:
+>     randomNumber = random.randint(1, 3)
+>     if randomNumber == 1:
+>         computerMove = 'r'
+>         print('ROCK')
+>     elif randomNumber == 2:
+>         computerMove = 'p'
+>         print('PAPER')
+>     elif randomNumber == 3:
+>         computerMove = 's'
+>         print('SCISSORS')
+>
+>     # Display and record the win/loss/tie:
+>     if playerMove == computerMove:
+>         print('It is a tie!')
+>         ties = ties + 1
+>     elif playerMove == 'r' and computerMove == 's':
+>         print('You win!')
+>         wins = wins + 1
+>     elif playerMove == 'p' and computerMove == 'r':
+>         print('You win!')
+>         wins = wins + 1
+>     elif playerMove == 's' and computerMove == 'p':
+>         print('You win!')
+>         wins = wins + 1
+>     elif playerMove == 'r' and computerMove == 'p':
+>         print('You lose!')
+>         losses = losses + 1
+>     elif playerMove == 'p' and computerMove == 's':
+>         print('You lose!')
+>         losses = losses + 1
+>     elif playerMove == 's' and computerMove == 'r':
+>         print('You lose!')
 >         losses = losses + 1
 > ```
 
@@ -798,10 +810,10 @@ while True:
 The Python `abs()` function return the absolute value. The absolute value of any number is always positive it removes the negative sign of a number in Python.
 
 ```python
->>> abs(-10)  
-10  
->>> abs(-0.50)  
-0.5  
->>> abs(-32.40)  
+>>> abs(-10)
+10
+>>> abs(-0.50)
+0.5
+>>> abs(-32.40)
 32.4
 ```
