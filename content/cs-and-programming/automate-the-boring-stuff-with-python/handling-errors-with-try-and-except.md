@@ -1,9 +1,9 @@
 ---
 draft: false
-date: '2025-02-14T17:57:31+05:00'
-title: 'Section 4: Handling Errors With Try/Except'
-linkTitle: 'Handling Errors With Try/Except'
-menuPre: ''
+date: "2025-02-14T17:57:31+05:00"
+title: "Section 4: Handling Errors With Try/Except"
+linkTitle: "Handling Errors With Try/Except"
+menuPre: ""
 LastModifierDisplayName: AbuTurab
 LastModifierEmail: thesajid@proton.me
 collapsibleMenu: true
@@ -18,12 +18,12 @@ Getting an error or exception in Python program, without any exception handling 
 In real world, this is not the desired behavior, and we want our program to detect errors, handle them, and then continue to run.
 
 ```python {linenos=on, hl_lines=[6]}
-def spam(divideBy):  
-    return 42 / divideBy  
-  
-print(spam(2))  
-print(spam(12))  
-print(spam(0))  
+def spam(divideBy):
+    return 42 / divideBy
+
+print(spam(2))
+print(spam(12))
+print(spam(0))
 print(spam(1))
 ```
 
@@ -52,14 +52,14 @@ When code in a `try` clause causes an error, the program execution immediately m
 This program will create a back-and-forth, zigzag pattern until the user stops it by pressing the Mu editor’s Stop button or by pressing <kbd>CTRL-C</kbd>. When you run this program, the output will look something like this:
 
 ```python
-    ********  
-   ********  
-  ********  
- ********  
-********  
- ********  
-  ********  
-   ********  
+    ********
+   ********
+  ********
+ ********
+********
+ ********
+  ********
+   ********
     ********
 ```
 
@@ -101,14 +101,14 @@ Hint: An integer number is even if `number % 2 == 0`, and it’s odd if `number 
 The output of this program could look something like this:
 
 ```python
-Enter number:  
-3  
-10  
-5  
-16  
-8  
-4  
-2  
+Enter number:
+3
+10
+5
+16
+8
+4
+2
 1
 ```
 
@@ -130,3 +130,4 @@ try:
 except ValueError:
     print('Please enter a valid integer')
 ```
+
