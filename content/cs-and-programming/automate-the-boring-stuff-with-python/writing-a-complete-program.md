@@ -1,9 +1,9 @@
 ---
 draft: false
-date: '2025-02-16T12:19:07+05:00'
-title: 'Section 5: Writing a Complete Program, Guess the Number'
-linkTitle: 'Writing a Complete Program'
-menuPre: ''
+date: "2025-02-16T12:19:07+05:00"
+title: "Section 5: Writing a Complete Program, Guess the Number"
+linkTitle: "Writing a Complete Program"
+menuPre: ""
 LastModifierDisplayName: AbuTurab
 LastModifierEmail: thesajid@proton.me
 collapsibleMenu: true
@@ -36,12 +36,8 @@ import random
 # Ask for Player name and greet them
 playerName = input('Hello, What is your name?\n')
 print(f"Well, {playerName}, I am thinking of a number between 1 and 20.")
-
-
 secretNumber = random.randint(1, 20)
 # print(f"Debug: Secret Number is {secretNumber}")
-
-
 for numberOFGuesses in range(1, 7):  # Max number of Guesses allowed
     playerGuess = int(input('Take a Guess\n'))
     if playerGuess < secretNumber:
@@ -50,17 +46,14 @@ for numberOFGuesses in range(1, 7):  # Max number of Guesses allowed
         print('Your Guess is too high')
     else:
         break
-
-
 if playerGuess == secretNumber:
     print(f'Good job,{playerName}! You guessed my number in {
         numberOFGuesses} guesses!')
 else:
     print(f"Nope. The number I was thinking of was {secretNumber}.")
-
 ```
 
-###  F-Strings
+### F-Strings
 
 In this course we were taught about string concatenation using `+` operator. But that is cumbersome, and we need to convert non-strings values to strings values for concatenation to work.
 
@@ -70,14 +63,15 @@ In python 3.6, F-strings were introduced, that makes the strings concatenation a
 print(f"This is an example of {strings} concatenation.")
 ```
 
-`{}` We can put our variable name, which will be automatically converted into string type. As you can see, this approach is much more cleaner.
+`{}` We can put our variable name, which will be automatically converted into string type. As you can see, this approach is much cleaner.
 
-## A Guess Game --- Extended Version
+## A Guess Game — Extended Version
 
 Let's take everything we learned so far, write a guess game which has the following qualities:
+
 - An error checking
 - Asking player to choose the lower and higher end of number for guessing game.
-- Let player exit the game using `sys.exit()` module or pressing `q(uit)` button on their keyboard. 
+- Let player exit the game using `sys.exit()` module or pressing `q(uit)` button on their keyboard.
 - Using built-in function `title()` method, convert a string into title case, where the first letter of each word is capitalized, and the rest are in lowercase.
 
 An extra feature which I want to implement is telling the player, how many guesses they will get. As taught in [Algorithm: Binary Search](/cs-and-programming/computer-science-theory/unit-1/binary-search/) course, offered by **Khan Academy**. We can calculate max number of guesses using this formula:
@@ -188,3 +182,4 @@ try:
 except NameError:
     print('Please, try again, something went wrong!')
 ```
+
