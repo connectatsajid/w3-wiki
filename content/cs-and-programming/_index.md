@@ -46,7 +46,7 @@ This course is offered by [**Harvard University**](https://cs50.harvard.edu/pyth
 > 10. [Week 9: ET Cetera](/cs-and-programming/cs50p/week9-et-cetera/)
 > 11. [Final Project: PSX-TRACKER](/cs-and-programming/cs50p/week10-final-project-psx-tracker/)
 
-## Automate the Boring Stuff With Python Programming
+## Automate the Boring Stuff with Python Programming
 
 This course is taught by [**Al Sweigart**](https://www.udemy.com/course/automate/) on **Udemy**.
 
@@ -55,8 +55,8 @@ This course is taught by [**Al Sweigart**](https://www.udemy.com/course/automate
 > > [!INFO]
 > > My notes are based on both the [_video course_](https://www.udemy.com/course/automate/) and the book [_Automate the Boring Stuff with Python_](https://automatetheboringstuff.com/#toc) by **Al Sweigart**.
 >
-> | Coding Exercises | [Python Automation Playground](https://github.com/abuturabofficial/python-automation-pg) |
-> | ---------------- | ---------------------------------------------------------------------------------------- |
+> | Coding Exercises | [Python Automation Playground](https://github.com/connectatsajid/pythonprac/tree/main/automate-the-boring-stuff-with-python) |
+> | ---------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 >
 > 1. [Section 1: Python Basics](/cs-and-programming/automate-the-boring-stuff-with-python/python-basics/)
 > 2. [Section 2: Flow Control](/cs-and-programming/automate-the-boring-stuff-with-python/flow-control/)
@@ -65,3 +65,5 @@ This course is taught by [**Al Sweigart**](https://www.udemy.com/course/automate
 > 5. [Section 5: Writing a Complete Program, Guess the Number](/cs-and-programming/automate-the-boring-stuff-with-python/writing-a-complete-program/)
 > 6. [Section 6: Lists](/cs-and-programming/automate-the-boring-stuff-with-python/lists/)
 > 7. [Section 7: Dictionaries and Structuring Data](/cs-and-programming/automate-the-boring-stuff-with-python/dictionaries/)
+> 8. [Section 8: More About Strings](/cs-and-programming/automate-the-boring-stuff-with-python/more-about-strings/)
+> 9. [Section 10: Regular Expressions](/cs-and-programming/automate-the-boring-stuff-with-python/regular-expressions/)

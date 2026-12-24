@@ -26,4 +26,5 @@ This course is taught by **Al Sweigart** on **Udemy**. It has the following modu
 5. [Section 5: Writing a Complete Program, Guess the Number](/cs-and-programming/automate-the-boring-stuff-with-python/writing-a-complete-program/)
 6. [Section 6: Lists](/cs-and-programming/automate-the-boring-stuff-with-python/lists/)
 7. [Section 7: Dictionaries and Structuring Data](/cs-and-programming/automate-the-boring-stuff-with-python/dictionaries/)
-
+8. [Section 8: More About Strings](/cs-and-programming/automate-the-boring-stuff-with-python/more-about-strings/)
+9. [Section 10: Regular Expressions](/cs-and-programming/automate-the-boring-stuff-with-python/regular-expressions/)
