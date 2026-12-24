@@ -37,7 +37,7 @@ Metacharacters are characters with a special meaning:
 |    []     |                            A set of characters                             |    "[a-m]"     |
 |     \     | Signals a special sequence (can also be used to escape special characters) |      "\d"      |
 |     .     |                  Any character (except newline character)                  |    "he..o"     |
-|     ^     |                                Starts with                                 |    "^hello"    |
+|    \\^    |                                Starts with                                 |    "^hello"    |
 |     $     |                                 Ends with                                  |   "planet$"    |
 |     *     |                          Zero or more occurrences                          |    "he.*o"     |
 |     +     |                          One or more occurrences                           |    "he.+o"     |
@@ -188,3 +188,4 @@ The Match Object has properties and methods used to retrieve information about t
 - `.span()` returns a tuple containing the start, and end positions of the match.
 - `.string` returns the string passed into the function
 - `.group()` returns the part of the string where there was a match.
+
