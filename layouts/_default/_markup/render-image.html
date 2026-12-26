@@ -1,0 +1,22 @@
+{{- $id := "" }}
+{{- /* the plain text still holds the backslashes escaping punctuation in Markdown */}}
+{{- $alt := .PlainText | replaceRE "\\\\([!-/:-@\\[-`{-~])" "$1" }}
+{{- $caption := .Title | default $alt }}
+{{- $showFigure := and .IsBlock $caption }}
+{{- if $showFigure }}
+<figure>
+  {{- end }}
+  {{- partial "shortcodes/image.html" (dict
+  "page" .Page
+  "url" .Destination
+  "title" .Title
+  "alt" $alt
+  "id" $id
+  "ordinal" .Ordinal
+  "attributes" .Attributes
+  ) }}
+  {{- if $showFigure }}
+  <figcaption>{{ $caption }}</figcaption>
+</figure>
+{{- end }}
+

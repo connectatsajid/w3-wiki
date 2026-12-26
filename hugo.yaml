@@ -24,6 +24,8 @@ outputs:
 # Change color of code block with theme variant
 markup:
   goldmark:
+    parser:
+      wrapStandAloneImageWithinParagraph: false
     renderer:
       unsafe: true
   highlight:
