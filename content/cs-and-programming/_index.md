@@ -67,3 +67,4 @@ This course is taught by [**Al Sweigart**](https://www.udemy.com/course/automate
 > 7. [Section 7: Dictionaries and Structuring Data](/cs-and-programming/automate-the-boring-stuff-with-python/dictionaries/)
 > 8. [Section 8: More About Strings](/cs-and-programming/automate-the-boring-stuff-with-python/more-about-strings/)
 > 9. [Section 10: Regular Expressions](/cs-and-programming/automate-the-boring-stuff-with-python/regular-expressions/)
+> 10. [Section 11: Files](/cs-and-programming/automate-the-boring-stuff-with-python/files/)
