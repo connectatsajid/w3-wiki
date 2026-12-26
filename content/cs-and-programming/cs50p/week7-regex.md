@@ -72,6 +72,37 @@ A set is a set of characters inside a pair of square brackets `[]` with a specia
 
 ![W3School](/notes/cs50p/week7-regex-3.webp)
 
+### Greedy and Non-Greedy Matching ([Ref](https://automatetheboringstuff.com/3e/chapter9.html))
+
+Because `(Ha){3,5}` can match three, four, or five instances of **Ha** in the string `HaHaHaHaHaHa`, you may wonder why the Match object's call to `group()` in the previous curly bracket example returns `HaHaHaHaHaHa` instead of shorter possibilities. After all, `HaHaHa` and `HaHaHaHa` are also valid matches of the regular expression `(Ha){3,5}`.
+
+Python's regular expressions are **greedy** by default, which means that in ambiguous situations, they will match the longest string possible. The **non-greedy** (also called lazy) version of the curly brackets, which matches the shortest string possible, must follow the closing curly bracket with a question mark.
+
+Notice the difference between the **greedy** and **non-greedy** forms of the curly brackets searching the same string:
+
+```python
+>>> import re
+>>> greedy_pattern = re.compile(r'(Ha){3,5}')
+>>> match1 = greedy_pattern.search('HaHaHaHaHa')
+>>> match1.group()
+'HaHaHaHaHa'
+
+>>> lazy_pattern = re.compile(r'(Ha){3,5}?')
+>>> match2 = lazy_pattern.search('HaHaHaHaHa')
+>>> match2.group()
+'HaHaHa'
+```
+
+Note that questions mark can have two meanings in regular expressions: declaring a lazy match or declaring an optional qualifier. These meanings are entirely unrelated.
+
+It's worth pointing out that, you could get by without using the optional `?` quantifier, or even the `*` and `+` quantifiers:
+
+- The `?` quantifier is the same as `{0,1}`.
+- The `*` quantifier is the same as `{0,}`.
+- The `+` quantifier is the same as `{1,}`.
+
+However, the `?`, `*`, and `+` quantifiers are common shorthand.
+
 ## Assignment Expression/Walrus Operator `:=`
 
 The `:=` operator was introduced in Python 3.8. It allows you to assign a value to a variable as part of a larger expression, returning the assigned value unlike standard assignment(`=`), which doesn't return a value.
@@ -95,9 +126,9 @@ if (data := get_data()) is not None:
     print(data)
 ```
 
-## `re` Module Functions (via [w3schools](https://www.w3schools.com/python/python_regex.asp))
+## `re` Module Functions (via [W3Schools](https://www.w3schools.com/python/python_regex.asp))
 
-### The `findall()` function
+### The `findall()` Function
 
 The `findall()` function returns a list containing all matches.
 
@@ -188,4 +219,3 @@ The Match Object has properties and methods used to retrieve information about t
 - `.span()` returns a tuple containing the start, and end positions of the match.
 - `.string` returns the string passed into the function
 - `.group()` returns the part of the string where there was a match.
-
