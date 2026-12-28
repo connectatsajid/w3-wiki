@@ -29,6 +29,8 @@ markup:
     renderer:
       unsafe: true
   highlight:
+    codeFences: true
+    guessSyntax: false
     noClasses: false
 
 # Sidebar settings
