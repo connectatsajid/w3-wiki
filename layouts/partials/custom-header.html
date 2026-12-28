@@ -1,4 +1,14 @@
 <style>
+  :root {
+    --LOGO-IMAGE-width: 2.25rem; /* smaller icon */
+    --LOGO-font-size: 0.85em;    /* smaller title */
+    --LOGO-font-weight: 700;     /* bold, as before */
+  }
+  /* article text only; sidebar stays as it is */
+  #R-body article {
+    font-size: 1.125rem; /* 18px; use 1.0625rem for 17px */
+  }
+
   #R-body figure {
     text-align: center;
   }
@@ -8,5 +18,45 @@
     margin-top: 0.5rem;
     font-size: 0.9em;
     font-style: italic;
+  }
+
+  /* headings: light-dark(light variant, dark variant) */
+  #R-body article h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: light-dark(#0b57a4, #7cc0ff); /* blue */
+    border-bottom: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+    padding-bottom: 0.3rem;
+    margin-top: 2.5rem;
+  }
+
+  #R-body article h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: light-dark(#0f6e56, #6fd6b0); /* teal */
+    border-inline-start: 4px solid color-mix(in srgb, currentColor 40%, transparent);
+    padding-inline-start: 0.6rem;
+    margin-top: 2rem;
+  }
+
+  #R-body article h4 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: light-dark(#8a4b08, #f0b866); /* amber */
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 1.5rem;
+  }
+
+  #R-body article h5 {
+    font-size: 1.125rem; /* same as body, set apart by weight and color */
+    font-weight: 700;
+    color: light-dark(#6b3fa0, #c9a7ff); /* purple */
+  }
+  /* phones */
+  @media (max-width: 600px) {
+    #R-body article h2 { font-size: 1.6rem; }
+    #R-body article h3 { font-size: 1.35rem; }
+    #R-body article h4 { font-size: 1.15rem; }
   }
 </style>
