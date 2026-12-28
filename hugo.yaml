@@ -41,10 +41,10 @@ params:
   disableLandingPageButton: true
   showVisitedLinks: true
   themeVariant:
-    - auto
-    - relearn-light
-    - relearn-dark
-    - learn
+    - identifier: auto
+      auto: [light, dark]
+    - identifier: light
+    - identifier: dark
   images:
     - images/hero.png
   # Show edit button
@@ -57,5 +57,3 @@ params:
     lazy: true
     lightbox: true
     shadow: false
-    customCSS:
-      - css/Custom.css
