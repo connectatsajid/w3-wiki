@@ -354,6 +354,42 @@ with open('data.txt', encoding='UTF-8') as file_obj:
 
 #### Saving Variables with the `shelve` Module
 
+You can save variables in your Python programs to binary shelf files, using the `shelve` module. This lets your program restore that data to the variables the next time it is run.
+
+You could use this technique to add Save and Open features to your program; e.g., if you ran a program and entered some configuration settings, you could save those settings to a shelf file. And then have the program load the settings the next time it is run.
+
+```python
+>>> import shelve
+>>> shelf_file = shelve.open('mydata')
+
+>>> shelf_file['cats'] = ['Zophie', 'Pooka', 'Simon']
+>>> shelf_file.close()
+```
+
+You can make changes to the shelf value as if it were a dictionary.
+
+Your programs can use the `shelve` module to later reopen and retrieve the data from these shelf files. Shelf values don't have to be opened in read or write mode; they allow both reading and writing once opened:
+
+```python
+>> shelf_file = shelve.open('mydata')
+>>> type(shelf_file)
+<class 'shelve.DbfilenameShelf'>
+>>> shelf_file['cats']
+['Zophie', 'Pooka', 'Simon']
+>>> shelf_file.close()
+```
+
+Just like dictionaries, shelf values have `keys()` and `values()` methods that will return list-like values of the keys and values in the shelf. Becuase these return values are not true lists, you should pass them to the `list()` function to get them in list form:
+
+```python
+>>> shelf_file = shelve.open('mydata')
+>>> list(shelf_file.keys())
+['cats']
+>>> list(shelf_file.values())
+[['Zophie', 'Pooka', 'Simon']]
+>>> shelf_file.close()
+```
+
 ## Copying and Moving Files and Folders
 
 ## Deleting Files
