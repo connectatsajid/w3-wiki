@@ -390,8 +390,182 @@ Just like dictionaries, shelf values have `keys()` and `values()` methods that w
 >>> shelf_file.close()
 ```
 
-## Copying and Moving Files and Folders
+## The `shutil` Module
 
-## Deleting Files
+In addition to creating and writing to new files, your programs can organize preexisting files on the hard drive.
+
+The `shutil` module has functions to let you copy, move, rename, and delete files in your Python programs. (The module's name is short for shell utilities, where shell is another term for a terminal command line.)
+
+```python
+>>> from pathlib import Path
+>>> h = Path.home()
+>>> (h / 'spam').mkdir(exist_ok=True)
+>>> with open(h / 'spam/file1.txt', 'w', encoding='utf-8') as file:
+...     file.write('Hello')
+...
+```
+
+This will create a folder named spam with a text file named `file1.txt`.
+
+### Copying and Files and Folders
+
+Calling `shutil.copy(source, destination)` will copy the file at the path source to the folder at the path destination. Both source and destination can be strings or Path objects.
+
+If destination is a filename, it will be used as the new name of the copied file. If destination is a folder, the file will be copied to that folder with its original name. This function returns the path of the copied file.
+
+```python
+>>> import shutil
+>>> from pathlib import Path
+>>> h = Path.home()
+❶ >>> shutil.copy(h / 'spam/file1.txt', h)
+'C:\\Users\\Al\\file1.txt'
+❷ >>> shutil.copy(h / 'spam/file1.txt', h / 'spam/file2.txt')
+WindowsPath('C:/Users/Al/spam/file2.txt')
+```
+
+While `shutil.copy()` will copy a single file, calling `shutil.copytree(source, destination)` will copy the folder at the path source, along with all of its files and subfolders, to the folder at the path destination. The function returns the path of the copied folder.
+
+```python
+>>> import shutil
+>>> from pathlib import Path
+>>> h = Path.home()
+>>> shutil.copytree(h / 'spam', h / 'spam_backup')
+WindowsPath('C:/Users/Al/spam_backup')
+```
+
+### Moving and Renaming Files and Folders
+
+Calling `shutil.move(source, destination)` will move the file or folder at the path source to the path destination, and return a string of the new location's absolute path.
+
+If destination points to a folder, the source file gets moved into destination, and keeps its current filename:
+
+```python
+>>> import shutil
+>>> from pathlib import Path
+>>> h = Path.home()
+>>> (h / 'spam2').mkdir()
+>>> shutil.move(h / 'spam/file1.txt', h / 'spam2')
+'C:\\Users\\Al\\spam2\\file1.txt'
+```
+
+If the destination path is not an existing folder, `shutil.move()` will use this path to rename the file:
+
+```python
+>>> shutil.move(h / 'spam/file1.txt', h / 'spam2/new_name.txt')
+'C:\\Users\\Al\\spam2\\new_name.txt'
+```
+
+### Permanently Deleting Files and Folders
+
+You can delete a single file or a single empty folder with functions in the `os` module, whereas to delete a folder and all its contents, you use the `shutil` module:
+
+- Calling `shutil.rmtree(path)` will delete the entire folder tree at path, including all the files and subfolders it contains.
+- Calling `os.unlink(path)` will delete the single file at path.
+- Calling `os.rmdir(path)` will delete the folder at the path. This folder must be empty.
+
+Be careful when using these functions in your programs! It’s often a good idea to first run your program with these calls commented out and _print()_ calls added to show the files that would be deleted. This is called a dry run. Here is a Python program that was intended to delete files with the .txt file extension, but it has a typo (shown in bold) that causes it to delete `.rxt` files instead:
+
+```python
+import os
+from pathlib import Path
+for filename in Path.home().glob('*.rxt'):
+    os.unlink(filename)
+```
+
+If you had any important files ending with `.rxt`, they would have been accidentally, permanently deleted. Instead, you should have first run the program like this:
+
+```python
+import os
+from pathlib import Path
+for filename in Path.home().glob('*.rxt'):
+    #os.unlink(filename)
+    print('Deleting', filename)
+```
+
+The `os.unlink()` call is now commented, so Python ignores it. Instead, you’ll print the filename of the file that would have been deleted. Running this version of the program first will show you that you’ve accidentally told the program to delete `.rxt` files instead of `.txt` files.
+
+### Deleting to the Recycle Bin
+
+Python's built-in `shutil.rmtree()` function irreversibly deletes files and folders. This makes it dangerous to use.
+
+A much better way to delete files and folders it with the third-party `send2trash` module. As it will send folder and files to your computer's trash or recycling bin instead of permanently deleting them:
+
+```python
+>> import send2trash
+>>> send2trash.send2trash('file1.txt')
+```
+
+Noe that the `send2trash()` function can only send files to the recycle bin, it cannot pull files out of it.
 
 ## Walking a Directory Tree
+
+If you want to list all the files, and subfolders in a folder, call the `os.listdir()` function and pass it a folder name:
+
+```python
+>>> import os
+>>> os.listdir(r'C:\Users\Al')
+['.anaconda', '.android', '.cache', '.dotnet', '.eclipse', '.gitconfig',
+--snip--
+'__pycache__']
+```
+
+You can also get a list of `Path` objects by calling the `iterdir()` method:
+
+```python
+>> from pathlib import Path
+>>> home = Path.home()
+>>> list(home.iterdir())
+[WindowsPath('C:/Users/Al/.anaconda'), WindowsPath('C:/Users/Al/.android'),
+WindowsPath('C:/Users/Al/.cache'),
+--snip--
+WindowsPath('C:/Users/Al/__pycache__')]
+```
+
+Say you want to rename every file in some folder, and every file in every subfolder of that folder. That is, you want to walk through the directory tree, accessing each file as you go. Writing a program to do this could get tricky; fortunately, Python provides the `os.walk()` function to handle this process for you.
+
+Let’s create a series of folders and files by running the following code in the interactive shell:
+
+```python
+>>> from pathlib import Path
+>>> h = Path.home()
+>>> (h / 'spam').mkdir(exist_ok=True)
+>>> (h / 'spam/eggs').mkdir(exist_ok=True)
+>>> (h / 'spam/eggs2').mkdir(exist_ok=True)
+>>> (h / 'spam/eggs/bacon').mkdir(exist_ok=True)
+>>> for f in ['spam/file1.txt', 'spam/eggs/file2.txt', 'spam/eggs/file3.txt',
+'spam/eggs/bacon/file4.txt']:
+...     with open(h / f, 'w', encoding='utf-8') as file:
+...         file.write('Hello')
+...
+>>> # At this point, the folders and files now exist.
+```
+
+Here is an example program that uses `os.walk()` function on files and folders created using above code, this program renames each file to uppercase letters:
+
+```python
+import os, shutil
+from pathlib import Path
+h = Path.home()
+
+for folder_name, subfolders, filenames in os.walk(h / 'spam'):
+    print('The current folder is ' + folder_name)
+
+    for subfolder in subfolders:
+        print('SUBFOLDER OF ' + folder_name + ': ' + subfolder)
+
+    for filename in filenames:
+        print('FILE INSIDE ' + folder_name + ': '+ filename)
+        # Rename file to uppercase:
+        p = Path(folder_name)
+        shutil.move(p / filename, p / filename.upper())
+
+    print('')
+```
+
+Unlike `range()`, the `os.walk()` function will return three values on each iteration through the loop:
+
+- A string of the current folder's name.
+- A list of strings of the subfolders in the current folder.
+- A list of strings of the files in the current folder.
+
+The current folder here refers to the folder accessed in the current iteration of the for loop.
